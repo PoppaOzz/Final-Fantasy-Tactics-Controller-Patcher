@@ -1,6 +1,13 @@
-﻿# FFT Universal Controller Patcher v1.0
+﻿# FFT Universal Controller Patcher v1.1.0
 
 A free, unofficial quality-of-life modification for the original PlayStation release of Final Fantasy Tactics (USA). This utility updates in-game button prompts to match modern controller layouts while preserving the original gameplay.
+
+## Download
+
+[Latest release](https://github.com/PoppaOzz/Final-Fantasy-Tactics-Controller-Patcher/releases/latest)
+
+- **Windows x64:** `FFT_Controller_Patcher.exe` (tested with a real game image).
+- **Linux x64 / Steam Deck:** `FFT_Controller_Patcher_Linux_x64.tar.gz` (experimental; automated Linux patching and launch tests passed, SteamOS hardware testing pending). See [Linux and Steam Deck instructions](README_LINUX.md).
 
 ## Supported Controller Layouts
 
@@ -11,7 +18,7 @@ A free, unofficial quality-of-life modification for the original PlayStation rel
 
 ## Compatibility
 
-- Windows standalone application with no installation required.
+- Standalone Windows x64 and Linux x64 applications, with no installation intended. Linux requires a graphical session and compatible system libraries.
 - Original North American PlayStation release of Final Fantasy Tactics (USA).
 - Raw BIN disc image format (2352 bytes per sector).
 - Supports original game images and images previously modified by this patcher.
@@ -20,7 +27,7 @@ Other regional releases, compressed disc formats, and independently modified gam
 
 ## Instructions
 
-1. Launch `FFT_Controller_Patcher.exe`.
+1. On Windows, launch `FFT_Controller_Patcher.exe`. On Linux, extract the archive and follow [these instructions](README_LINUX.md).
 2. Select your compatible Final Fantasy Tactics (USA) BIN file.
 3. Choose an output folder.
 4. Select your preferred controller layout.
@@ -34,6 +41,7 @@ Other regional releases, compressed disc formats, and independently modified gam
 - Switch between any supported controller layout.
 - Restore original PlayStation button prompts.
 - Automatic SHA-256 disc integrity verification.
+- More efficient output handling when the filesystem permits it; safe copying fallback.
 - Original game files are never overwritten.
 - Preserves original gameplay, mechanics, story, and game balance.
 
@@ -43,7 +51,7 @@ This utility modifies visual button prompts and supported instructional text onl
 
 ## File Integrity
 
-The included `SHA256SUMS.txt` allows users to verify that their downloaded executable matches the published release.
+The release includes `SHA256SUMS_WINDOWS.txt` and `SHA256SUMS_LINUX.txt` to verify the Windows executable and Linux archive respectively. The Linux archive also includes a checksum for its extracted executable.
 
 ## Disclaimer
 
@@ -58,4 +66,4 @@ All trademarks and copyrighted game content belong to their respective rights ho
 **PoppaOzz**
 
 Initial release: December 2026  
-Version: 1.0.0
+Version: 1.1.0
