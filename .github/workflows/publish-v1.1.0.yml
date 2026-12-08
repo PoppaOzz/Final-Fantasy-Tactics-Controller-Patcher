@@ -1,0 +1,63 @@
+name: Publish v1.1.0
+on:
+  push:
+    branches: [v1.1.0-release]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-22.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download and verify the tested builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v1.1.0 >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          test "$(gh run view 48079026514 --json conclusion --jq .conclusion)" = success
+          test "$(gh run view 48079026514 --json headSha --jq .headSha)" = de1473bd765407f1bf757eb313967e5a6be9a5ed
+          mkdir -p release/windows release/linux
+          gh run download 48079026514 --name FFT-Controller-Patcher-Windows-x64 --dir release/windows
+          gh run download 48079026514 --name FFT-Controller-Patcher-Linux-x64 --dir release/linux
+          (cd release/windows && sha256sum -c SHA256SUMS_WINDOWS.txt)
+          (cd release/linux && sha256sum -c SHA256SUMS_LINUX.txt)
+          test "$(find release -type f | wc -l)" -eq 4
+          test -s release/windows/FFT_Controller_Patcher.exe
+          test -s release/linux/FFT_Controller_Patcher_Linux_x64.tar.gz
+          tar -tzf release/linux/FFT_Controller_Patcher_Linux_x64.tar.gz
+      - name: Create and publish verified release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'EOF'
+          ## What's new in v1.1.0
+
+          - Native standalone Windows x64 and Linux x64 builds.
+          - Initial, experimental Steam Deck support in Desktop Mode.
+          - More efficient verified output handling, with safe copying fallback.
+          - All four controller layouts and original PlayStation restoration retained.
+          - Original disc SHA-256 verification and non-destructive output retained.
+          - No game image or BIOS included.
+
+          ## Downloads
+
+          - **Windows:** `FFT_Controller_Patcher.exe`
+          - **Linux / Steam Deck:** `FFT_Controller_Patcher_Linux_x64.tar.gz`
+
+          Both builds passed automated patching regression and packaged GUI launch tests. Windows was also tested with a real compatible game image. Linux / SteamOS hardware testing is still pending; Steam Deck users are invited to report results through Issues.
+
+          For Steam Deck, switch to Desktop Mode, extract the archive on the internal drive, and launch the executable. See [Linux instructions](https://github.com/PoppaOzz/Final-Fantasy-Tactics-Controller-Patcher/blob/v1.1.0/README_LINUX.md) for details.
+
+          Checksum files are supplied for each download. Requires a compatible user-supplied Final Fantasy Tactics (PS1 USA) raw BIN; controller mappings must be configured in the emulator. The previous v1.0.0 release remains available.
+
+          Developed by **PoppaOzz**.
+          EOF
+          gh release create v1.1.0 --draft --target 4262660c3719bc1df37a955e440d03bf0607619f --title "Final Fantasy Tactics Universal Controller Patcher v1.1.0" --notes-file release-notes.md release/windows/FFT_Controller_Patcher.exe release/windows/SHA256SUMS_WINDOWS.txt release/linux/FFT_Controller_Patcher_Linux_x64.tar.gz release/linux/SHA256SUMS_LINUX.txt
+          test "$(gh release view v1.1.0 --json assets --jq '.assets | length')" -eq 4
+          gh release edit v1.1.0 --draft=false --latest
