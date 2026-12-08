@@ -25,7 +25,7 @@ jobs:
           mkdir -p release/windows release/linux
           gh run download 48079026514 --name FFT-Controller-Patcher-Windows-x64 --dir release/windows
           gh run download 48079026514 --name FFT-Controller-Patcher-Linux-x64 --dir release/linux
-          (cd release/windows && sha256sum -c SHA256SUMS_WINDOWS.txt)
+          (cd release/windows && tr -d '\r' < SHA256SUMS_WINDOWS.txt | sha256sum -c -)
           (cd release/linux && sha256sum -c SHA256SUMS_LINUX.txt)
           test "$(find release -type f | wc -l)" -eq 4
           test -s release/windows/FFT_Controller_Patcher.exe
