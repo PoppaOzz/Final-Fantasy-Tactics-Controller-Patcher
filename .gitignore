@@ -1,0 +1,12 @@
+*.bin
+*.cue
+*.iso
+*.chd
+*.img
+*.exe
+*.pyc
+*.spec
+__pycache__/
+build/
+dist/
+extracted/
