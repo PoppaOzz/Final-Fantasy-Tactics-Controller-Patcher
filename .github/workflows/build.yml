@@ -2,7 +2,7 @@ name: Build Controller Patcher
 
 on:
   push:
-    branches: [v1.1.0-build]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
         run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name FFT_Controller_Patcher_Linux_x64 FFT_Controller_Patcher.py
       - name: Test packaged application
         run: |
-          test "$(dist/FFT_Controller_Patcher_Linux_x64 --version)" = "1.1.0"
+          test "$(dist/FFT_Controller_Patcher_Linux_x64 --version)" = "1.1.1"
           xvfb-run -a dist/FFT_Controller_Patcher_Linux_x64 --smoke-test
       - name: Package Linux download
         run: |
